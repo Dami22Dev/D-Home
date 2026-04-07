@@ -1,0 +1,157 @@
+#   _____          _______ _______ _    _ _____ _____ ____   _____
+#  |  __ \        / ____|__   __| |  | |  __ \_   _/ __ \ / ____|
+#  | |  | |______| (___    | |  | |  | | |  | || || |  | | (___
+#  | |  | |______|\___ \   | |  | |  | | |  | || || |  | |\___ \
+#  | |__| |      ____) |  | |  | |__| | |__| |_| || |__| |____) |
+#  |_____/      |_____/   |_|   \____/|_____/_____\____/|_____/
+#
+
+settings:
+  max-homes: 7
+  teleport-delay: 3
+  cancel-on-move: true
+  home-name-prefix: "home"
+
+permissions:
+  use-nodes: true
+  prefix: "dhome.home"
+  default-homes: 1
+
+messages:
+  prefix: "&#00FFF5&lHOME &9| "
+  home-set: "<prefix><#00ffaa><n> <gray>wurde gesetzt!"
+  home-deleted: "<prefix><#ff4466><n> <gray>wurde gelöscht!"
+  home-not-found: "<prefix><gray>Home <#ffd700><n> <gray>existiert nicht!"
+  home-teleported: "<prefix><gray>Teleportiert zu <#ffd700><n><gray>!"
+  home-teleport-cancelled: "<prefix><#ff4466>Teleport abgebrochen!"
+  no-permission: "<prefix><#ff4466>Keine Berechtigung!"
+  no-slot-permission: "<prefix><gray>Du brauchst <#ff4466>dhome.home.<slot><gray> für diesen Slot!"
+  config-reloaded: "<prefix><#00ffaa>Config neu geladen!"
+  player-only: "<prefix><#ff4466>Nur für Spieler!"
+  world-not-found: "<prefix><#ff4466>Welt nicht gefunden!"
+  actionbar-countdown: "&#00FFF5Teleportiere zu &f<n> &#00FFF5in &f<delay>s"
+
+sounds:
+  gui-open:
+    sound: BLOCK_ENDER_CHEST_OPEN
+    volume: 0.6
+    pitch: 1.2
+  gui-click:
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  home-set:
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 1.0
+    pitch: 1.5
+  home-deleted:
+    sound: ENTITY_ITEM_BREAK
+    volume: 1.0
+    pitch: 0.8
+  teleport-start:
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 0.8
+    pitch: 0.7
+  teleport-tick:
+    sound: BLOCK_NOTE_BLOCK_BELL
+    volume: 0.4
+    pitch: 1.8
+  teleport-arrive:
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 1.0
+    pitch: 1.2
+  teleport-cancelled:
+    sound: ENTITY_VILLAGER_NO
+    volume: 1.0
+    pitch: 1.0
+  delete-confirm-open:
+    sound: ENTITY_WITHER_AMBIENT
+    volume: 0.3
+    pitch: 1.5
+  confirm-delete:
+    sound: ENTITY_GENERIC_EXPLODE
+    volume: 0.5
+    pitch: 1.8
+
+particles:
+  teleport-start:
+    enabled: true
+    type: PORTAL
+    count: 40
+    spread: 0.5
+  teleport-arrive:
+    enabled: true
+    type: END_ROD
+    count: 60
+    spread: 0.8
+  home-set:
+    enabled: true
+    type: VILLAGER_HAPPY
+    count: 25
+    spread: 0.5
+
+gui:
+  title: "&#00FFF5&lHOME"
+  delete-title: "&#00FFF5&lHOME &9| &cLöschen?"
+  filler-material: BLACK_STAINED_GLASS_PANE
+  filler-name: " "
+  locked-material: RED_STAINED_GLASS_PANE
+  locked-name: "<#ff4466>✗ Gesperrt"
+  locked-lore:
+    - ""
+    - "<dark_gray>Benötigt: <#ff4466>dhome.home.<slot>"
+    - ""
+
+  bed-item:
+    set-material: RED_BED
+    empty-material: GRAY_BED
+    set-name: "&#00FFF5&l<n>"
+    empty-name: "<dark_gray>✗ Kein Home"
+    set-lore:
+      - ""
+      - "<dark_gray>Welt: <gray><world>"
+      - "<dark_gray>XYZ: <gray><x>, <y>, <z>"
+      - ""
+      - "<gray>Klick <dark_gray>→ Teleportieren"
+      - ""
+    empty-lore:
+      - ""
+      - "<dark_gray>Kein Home gesetzt."
+      - ""
+
+  color-item:
+    empty-material: GRAY_DYE
+    empty-name: "<gray>Slot frei"
+    empty-lore:
+      - ""
+      - "<gray>Linksklick <dark_gray>→ Home setzen"
+      - ""
+    set-material: YELLOW_DYE
+    set-name: "&#00FFF5Home gesetzt"
+    set-lore:
+      - ""
+      - "<gray>Rechtsklick <dark_gray>→ Löschen"
+      - ""
+
+    confirm:
+      confirm-slot: 11
+      confirm-material: LIME_STAINED_GLASS_PANE
+      confirm-name: "<green>&lJa, löschen!"
+      confirm-lore:
+        - ""
+        - "<gray>Home <#ffd700><n> <gray>wird gelöscht."
+        - ""
+      cancel-slot: 15
+      cancel-material: RED_STAINED_GLASS_PANE
+      cancel-name: "<red>&lAbbrechen"
+      cancel-lore:
+        - ""
+        - "<gray>Nichts passiert."
+        - ""
+      info-slot: 13
+      info-material: ENDER_EYE
+      info-name: "&#00FFF5&l<n>"
+      info-lore:
+        - ""
+        - "<dark_gray>Wirklich löschen?"
+        - ""

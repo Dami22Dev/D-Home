@@ -1,0 +1,30 @@
+name: dHome
+version: 1.0.0
+main: de.dami22.dHome.DHome
+api-version: '1.21'
+authors: [dami22]
+commands:
+  home:
+    usage: /home [name | reload]
+    aliases: [h]
+permissions:
+  dhome.use:
+    default: true
+  dhome.reload:
+    default: op
+  dhome.bypass.delay:
+    default: op
+  dhome.home.1:
+    default: false
+  dhome.home.2:
+    default: false
+  dhome.home.3:
+    default: false
+  dhome.home.4:
+    default: false
+  dhome.home.5:
+    default: false
+  dhome.home.6:
+    default: false
+  dhome.home.7:
+    default: false
